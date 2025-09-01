@@ -1,0 +1,44 @@
+GET /api/liderbord/{wallet_address} // лидерборд с текущим юзером
+GET /api/liders // лидерборд
+GET /api/users/{wallet_address} // получить юзера
+GET /api/telegram-id/{id} // получить юзера по id_telegram для бота
+GET /api/generate-referral-code/{wallet_address} # https://api.example.com/api/generate-referral-code/{referral_code}
+
+GET /api/check-referral-code/{code}
+
+POST /api/users // регистрация
+
+Request JSON:
+    wallet_address // wallet_address OR id_telegram
+    id_telegram
+    parent_id_telegram
+    referral_code
+
+POST /api/update-balance
+
+Request JSON:
+    wallet_address // wallet_address OR id_telegram
+    id_telegram
+    score | required
+
+POST /api/pass-task
+
+Request JSON:
+    wallet_address // wallet_address OR id_telegram
+    id_telegram
+    task | required {twitter, tg_chat, tg_channel, website}
+
+POST /api/set-activity // устанавливаем активацию игры
+
+Request JSON:
+    wallet_address // wallet_address OR id_telegram
+    id_telegram
+    timestamp | required // must be greater than current time
+
+POST /api/set-wallet-address
+
+Request JSON:
+    wallet_address | required
+    id_telegram | required (edited)
+
+
